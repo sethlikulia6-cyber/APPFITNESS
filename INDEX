@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chrome Fitness Club</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero" id="home">
+    <nav class="top-nav">
+      <a class="brand" href="#home">IGAF Fitness</a>
+      <button id="cartBtn" class="cart-btn">Panier (<span id="cartCount">0</span>)</button>
+      <ul>
+        <li><a href="#home">Accueil</a></li>
+        <li><a href="#equipment">Équipement</a></li>
+        <li><a href="#programmes">Programme</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#connexion" class="btn nav-btn">Connexion</a></li>
+      </ul>
+    </nav>
+    <div class="hero-content">
+      <h1>IGAF Fitness Club</h1>
+      <p>Découvrez notre salle de sport, nos équipements haut de gamme et nos programmes fitness personnalisés.</p>
+      <button id="adminBtn" class="btn">Espace Admin</button>
+    </div>
+  </header>
+
+  <!-- Cart overlay -->
+  <div id="cartOverlay" class="overlay hidden">
+    <div class="cart-panel">
+      <div class="cart-header">
+        <h2>Votre panier</h2>
+        <button id="closeCart" class="close-btn">×</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="cart-footer">
+        <p>Total: <strong id="cartTotal">€0.00</strong></p>
+        <label for="paymentMethod">Choisir moyen de paiement</label>
+        <select id="paymentMethod">
+          <option value="mpesa">M-Pesa</option>
+          <option value="orangemoney">Orange Money</option>
+          <option value="airtel">Airtel Money</option>
+          <option value="card">Carte bancaire (demo)</option>
+        </select>
+        <button id="checkoutBtn" class="btn primary">Payer</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="intro">
+      <h2>Nos équipements</h2>
+      <p>Parcourez les matériels disponibles et ajustez facilement les visuels et les tarifs depuis l'espace admin.</p>
+    </section>
+
+    <section id="equipment" class="cards-grid"></section>
+
+    <section class="schedule">
+      <h2>Horaires d'ouverture</h2>
+      <div class="schedule-container">
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>Heure</th>
+              <th>Lundi</th>
+              <th>Mardi</th>
+              <th>Mercredi</th>
+              <th>Jeudi</th>
+              <th>Vendredi</th>
+              <th>Samedi</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="programmes" class="programs"></section>
+      <h2>Programmes fitness</h2>
+      <div class="program-list">
+        <article>
+          <h3>Renforcement musculaire</h3>
+          <p>Programme structuré pour gagner en force avec machines, haltères et entraînements guidés.</p>
+        </article>
+        <article>
+          <h3>Cardio intense</h3>
+          <p>Sessions dédiées au cardio pour brûler des calories, améliorer l'endurance et l'énergie.</p>
+        </article>
+        <article>
+          <h3>Bien-être et mobilité</h3>
+          <p>Des exercices doux, du stretching et du yoga pour un corps plus souple et une meilleure posture.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div>
+        <h2>Contact</h2>
+        <p>Une question ? Besoin d'un accompagnement personnalisé ? Contactez-nous pour organiser votre première séance.</p>
+        <ul>
+          <li>Email : contact@igaffitness.fr</li>
+          <li>Téléphone : +243 897 999 999</li>
+          <li>Adresse : 45 kinshasa lemba salongo avenue boulvard salongo</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="connexion" class="signup">
+      <div class="signup-card">
+        <h2>Inscription</h2>
+        <p>Rejoignez IGAF Fitness Club en quelques secondes. Remplissez le formulaire ci-dessous pour commencer.</p>
+        <form class="signup-form">
+          <label for="fullname">Nom complet</label>
+          <input id="fullname" type="text" placeholder="Votre nom" required />
+
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="exemple@domaine.com" required />
+
+          <label for="password">Mot de passe</label>
+          <input id="password" type="password" placeholder="Mot de passe" required />
+
+          <label for="goal">Objectif</label>
+          <select id="goal">
+            <option value="">Choisissez un objectif</option>
+            <option value="force">Renforcement musculaire</option>
+            <option value="cardio">Améliorer le cardio</option>
+            <option value="bien-etre">Bien-être et mobilité</option>
+            <option value="perte-de-poids">Perte de poids</option>
+          </select>
+
+          <button type="submit" class="btn primary">S'inscrire</button>
+        </form>
+        <div id="memberCardContainer" class="member-card hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="adminOverlay" class="overlay hidden">
+    <div class="admin-panel">
+      <div class="admin-header">
+        <h2>Zone Admin</h2>
+        <button id="closeAdmin" class="close-btn">×</button>
+      </div>
+      <form id="adminForm">
+        <label for="equipmentSelect">Choisir un équipement</label>
+        <select id="equipmentSelect"></select>
+
+        <label for="photoUrl">Nouvelle URL de photo</label>
+        <input id="photoUrl" type="url" placeholder="https://..." />
+
+        <label for="priceInput">Nouveau prix</label>
+        <input id="priceInput" type="number" min="0" step="0.01" placeholder="Prix en €" />
+
+        <button type="submit" class="btn primary">Enregistrer</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 IGAF Fitness Club — Salle de sport et programmes fitness</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
